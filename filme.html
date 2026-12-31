@@ -10,4 +10,4 @@ html,body{margin:0;background:#000;overflow:hidden}#c canvas{display:block}
 #leg.mini{font-size:6.4vw;letter-spacing:.06em}
 </style><div id="c"></div><div id="leg"></div>
 <script type="importmap">{"imports":{"three":"./node_modules/three/build/three.module.js","three/addons/":"./node_modules/three/examples/jsm/"}}</script>
-<script type="module" src="src/filme.js"></script>
+<script type="module">await import(`./src/${new URLSearchParams(location.search).get("ep") ?? "filme"}.js`)</script>

@@ -20,3 +20,4 @@ som/*.wav
 blender/*.png
 *.glb
 *.exr
+quadros-*/

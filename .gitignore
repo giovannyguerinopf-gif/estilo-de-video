@@ -15,3 +15,8 @@ som/*.wav
 .env.*
 *.pem
 *.key
+
+# comparações de teste
+blender/*.png
+*.glb
+*.exr

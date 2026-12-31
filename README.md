@@ -32,3 +32,19 @@ Versão mais leve, para postar (cerca de 56 MB):
 ```bash
 ffmpeg -i otis.mp4 -c:v libx264 -b:v 11M -maxrate 16M -bufsize 24M -pix_fmt yuv420p -c:a copy -movflags +faststart otis-post.mp4
 ```
+
+## Teste no Blender
+
+`blender/exportar.cjs` leva um quadro do filme para o Blender, `blender/cena.py` monta luz, materiais e penugem e renderiza no Cycles, e `blender/cor.py` faz o acabamento de cor. Testado com `bpy` 4.5.18 em Python 3.11.
+
+```bash
+node blender/exportar.cjs saida 830
+```
+
+```bash
+python blender/cena.py saida/q830.glb saida/b830.exr 1080 36 4.7 .28
+```
+
+```bash
+python blender/cor.py saida/b830.exr saida/b830.png 0.12
+```

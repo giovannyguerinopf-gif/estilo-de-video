@@ -105,4 +105,5 @@ function cena(i) { if (at === i) return; if (S) { S.traverse(o => { o.geometry?.
 window.quadro = async f => { const t = f / FPS + 1e-4, i = Math.min(PL.length - 1, PL.findIndex(p => t < p[1])), [a] = PL[i]; const novo = at !== i; cena(i); const lt = Math.max(0, t - a); // posição da câmera no quadro anterior, para o desfoque de movimento
   let prev = null, c0; if (lt > 1 / FPS) { c0 = qd(lt - 1 / FPS).corte; cam.updateMatrixWorld(); cam.updateMatrixWorld(true); prev = new T.Matrix4().multiplyMatrices(cam.projectionMatrix, cam.matrixWorldInverse.copy(cam.matrixWorld).invert()); }
   const op = qd(lt); if (op.corte !== c0) prev = null; cam.updateMatrixWorld(true); L.render(S, cam, { ...op, prev, mb: .55, seed: f % 97 }); legenda(t); if (novo) R.renderLists.dispose(); return i; };
+window.cena3d = () => ({ S, cam, T });
 await document.fonts.load('900 40px Cinzel'); window.info = { n: Math.round(DUR * FPS), cortes: PL.map(p => Math.round(p[0] * FPS)) }; window.pronto = 1;

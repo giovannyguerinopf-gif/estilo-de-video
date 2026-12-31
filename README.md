@@ -24,5 +24,11 @@ python3 som/som.py som/mix.wav
 ```
 
 ```bash
-ffmpeg -framerate 24 -i quadros/f%04d.jpg -i som/mix.wav -c:v libx264 -crf 17 -pix_fmt yuv420p -c:a aac -b:a 256k -movflags +faststart otis.mp4
+ffmpeg -framerate 24 -i quadros/f%04d.jpg -i som/mix.wav -af volume=-1.6dB -vf scale=out_color_matrix=bt709:out_range=tv -colorspace bt709 -color_primaries bt709 -color_trc bt709 -c:v libx264 -crf 18 -pix_fmt yuv420p -c:a aac -b:a 256k -shortest -movflags +faststart otis.mp4
+```
+
+Versão mais leve, para postar (cerca de 56 MB):
+
+```bash
+ffmpeg -i otis.mp4 -c:v libx264 -b:v 11M -maxrate 16M -bufsize 24M -pix_fmt yuv420p -c:a copy -movflags +faststart otis-post.mp4
 ```

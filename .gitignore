@@ -1,0 +1,17 @@
+# pacotes instalados
+node_modules/
+__pycache__/
+venv/
+# o que o projeto gera
+quadros/
+*.mp4
+*.zip
+som/*.wav
+# modelos de voz (arquivos grandes, baixados à parte)
+*.onnx
+*.bin
+# segredos
+.env
+.env.*
+*.pem
+*.key
